@@ -1394,4 +1394,45 @@ navigator.serviceWorker.register('service-worker.js').then(r=>{
 menu();
 })();
 </script>
+<style id="carnets-fix">
+body:has(#app.colx){overflow:hidden}
+#app.colx{display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;min-height:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#app.colx>*{flex:none}
+#app.colx>.stick{position:static;z-index:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0;padding:6px}
+#app.colx>.stick>button{margin:0;min-width:0;width:100%;height:46px;padding:2px;font-size:14px;line-height:1.1;transform:none!important;animation:none!important}
+#app.colx>.colscroll{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-top:2px solid #fff5;padding:4px 2px}
+#app.colx>.row:not(.stick){order:0}#app.colx>.bn{order:1;max-height:14dvh;object-fit:contain;margin:4px 0 0}#app.colx>.stick{order:2}#app.colx>.colscroll{order:3}
+@media (orientation:landscape){#app.colx>.stick{grid-template-columns:repeat(6,minmax(0,1fr))}#app.colx>.stick>button{font-size:12px}#app.colx>.stick small{display:block}}
+</style>
+<script id="carnets-fix-js">
+(()=>{
+let top=0,last=null;
+const fix=()=>{
+ const on=typeof scr!='undefined'&&scr=='col';app.classList.toggle('colx',on);
+ if(!on){top=0;return}
+ const tabs=app.querySelector(':scope>.stick');if(!tabs||app.querySelector(':scope>.colscroll'))return;
+ if(last!==tab){top=0;last=tab}
+ const box=document.createElement('div');box.className='colscroll';
+ const head=app.querySelector(':scope>.row');
+ box.append(...[...app.children].filter(e=>e!==head&&e!==tabs&&!e.matches('.bn')));
+ app.append(tabs,box);scrollTo(0,0);box.scrollTop=top;
+ box.onscroll=()=>{top=box.scrollTop};
+};
+new MutationObserver(fix).observe(app,{childList:true});fix();
+})();
+</script>
+<style id="carnet-encima">#modal{z-index:1000!important}body:has(#modal:not([hidden]) .card) .stick{visibility:hidden!important}</style>
+<style id="menu-claro">
+#app [data-a="go:menu"][data-a],#app button.btn-menu.btn-menu{background:linear-gradient(#ff7a3d,#e5202e)!important;color:#fff!important;border:3px solid #fff!important;border-radius:16px!important;box-shadow:0 5px 0 #7d0c1b,0 0 16px #ffd23fcc!important;font-weight:900!important;font-size:17px!important;text-shadow:0 2px 0 #7d0c1b;min-height:48px;padding:8px 14px!important;white-space:nowrap}
+#app button.btn-menu.v2t{font-size:13px!important;padding:6px 8px!important}
+</style>
+<script id="menu-claro-js">
+(()=>{
+const label=()=>app.querySelectorAll('[data-a="go:menu"],[onclick="v2x.back()"]').forEach(b=>{
+ if(!/Men[uú]/i.test(b.textContent))return;
+ b.classList.add('btn-menu');b.setAttribute('aria-label','Volver al menú principal');
+ if(b.textContent!='🏠 MENÚ PRINCIPAL')b.textContent='🏠 MENÚ PRINCIPAL'});
+new MutationObserver(label).observe(app,{childList:true,subtree:true});label();
+})();
+</script>
 </body></html>
