@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Autos Chokones v1.38</title><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet"><style id="css">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Autos Chokones v2.0</title><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;900&display=swap" rel="stylesheet"><style id="css">
 :root{--bg:#27206b;--card:#3b3192;--ink:#fff;--sun:#ffd23f;--hot:#ff5c5c;--mint:#2ee6a8;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 50% 0,#5546c9,var(--bg) 70%) fixed var(--bg);color:var(--ink);font:600 14px Nunito,system-ui,sans-serif}
@@ -199,7 +199,7 @@ function points(win){const r=S.rk;S.pts+=win?1:-1;if(!r){S.pts=Math.max(0,S.pts)
 if(S.rk==null){S.rk=Math.min(12,S.w/5|0);S.pts=S.rk<12?S.w%5:0}
 const lv=id=>S.own[id]?.l||1,mult=l=>1+(l-1)*.05,NEED=[3,5,7,10,13,16,20,24,30],COST=[250,500,850,1300,1900,2600,3500,4500,6000],uniq=a=>a.map((x,i)=>a.indexOf(x)==i?x:'');
 function give(id,n=1){const o=S.own[id];if(o){o.c+=n;return it(id).n+': +'+n+' cartas'}S.own[id]={l:1,c:n-1};return '¡Desbloqueaste '+it(id).n+'!'+(n>1?' +'+(n-1)+' cartas':'')}
-const qty=r=>1+(Math.random()*(r>2?2:4)|0),price=o=>Math.round([300,850,2250,7700,28600][it(o.id).r]*(.4+.6*(o.n||1)));
+const qty=r=>1+(Math.random()*(r>2?2:4)|0),price=o=>Math.round([300,850,2250,7700,28600,60000][it(o.id).r]*(.4+.6*(o.n||1)));
 function upgrade(id){const o=S.own[id];if(!o||o.l>=10||o.c<NEED[o.l-1]||S.coins<COST[o.l-1])return false;o.c-=NEED[o.l-1];S.coins-=COST[o.l-1];o.l++;save();return true}
 S.eq.st=uniq(S.eq.st);
 function roll(){const x=Math.random()*100,r=x<67.5?0:x<86.2?1:x<95.7?2:x<99.6?3:4;return pick(ALL.filter(i=>i.r==r&&!i.excl))}
@@ -344,7 +344,7 @@ const cv=(w,h,f,id)=>{const k=id||'v'+Math.random().toString(36).slice(2);setTim
 /* pantallas */
 const VERSION='2.0';
 
-if(document.body&&document.body.insertAdjacentHTML){document.body.insertAdjacentHTML('beforeend','<div id="load" style="position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:#27206b"><h1>AUTOS&nbsp;<br>CHOKONES</h1><h2>VERSIÓN 1.38</h2></div>');setTimeout(()=>document.getElementById('load').remove(),1400)}
+if(document.body&&document.body.insertAdjacentHTML){document.body.insertAdjacentHTML('beforeend','<div id="load" style="position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:#27206b"><h1>AUTOS&nbsp;<br>CHOKONES</h1><h2>VERSIÓN 2.0</h2></div>');setTimeout(()=>document.getElementById('load').remove(),1400)}
 addEventListener('resize',()=>paints.forEach(p=>p[0].at=-9));
 const app=document.getElementById('app'),btn=(a,t,c='',off)=>`<button data-a="${a}" class="${c}" ${off?'disabled':''}>${t}</button>`;
 let fid,boomAt=0,got=[],held=null,selm=null,tab='a',sel=null,draft,msg='',tstep=0,busy=0,rot=0;
@@ -373,7 +373,7 @@ const nick=()=>/^[\p{L}\p{N} _.-]{3,14}$/u.test(S.nick||'')?S.nick:'TÚ',RARE=()
 function lbInit(){if(!S.lb)S.lb=BN.map((n,k)=>{const rk=18-(k*17/18|0),st=Math.max(0,24-k+(k%3)),best=st+2+k%5;return {n,av:'d'+k%7,rk,st,best,w:best*3+rk*4,ko:rk*2+k%4}});
 for(let k=S.lb.length;k<170;k++){const j=k-19,st=Math.round(10*(1-j/151));S.lb.push({n:BN[j%19]+' '+(2+(j/19|0)),av:'d'+j%7,rk:1+j*7%40,st,best:st+j%4,w:st*3+j%20,ko:j%9})}migRanks();mix2();return S.lb}
 const items=c=>c.me?RARE().filter(i=>S.own[i.id]):RARE().filter((x,i)=>(i*7+c.k*13)%23<(c.ri??c.rk)/2);
-const score=c=>c.st*100+Math.min(300,(c.w||0)*2)+Math.min(150,c.ko*3)+Math.min(80,items(c).reduce((a,i)=>a+[0,0,1,3,8][i.r],0));
+const score=c=>c.st*100+Math.min(300,(c.w||0)*2)+Math.min(150,c.ko*3)+Math.min(80,items(c).reduce((a,i)=>a+[0,0,1,3,8,12][i.r],0));
 function table(){return [...lbInit().map((c,k)=>({...c,k})),{me:1,k:'me',n:nick(),av:S.av||'d0',rk:rank(),st:S.st,best:S.best,w:S.w,ko:S.ko||0}].map(c=>({...c,sc:score(c)})).sort((a,b)=>b.sc-a.sc||b.best-a.best||b.w-a.w)}
 const myPos=()=>table().findIndex(c=>c.me)+1;
 function lbTick(){S.prev=Object.fromEntries(table().map((c,i)=>[c.k,i]));lbInit().forEach(c=>{if(Math.random()>.35)return;if(Math.random()<.08)c.f=cl(c.f+(Math.random()<.5?-2:2),c.base-8,c.base+8);const win=Math.random()<cl(.22+c.f*.016-c.st*.012,.2,.84);if(win){c.st++;c.w++;c.best=Math.max(c.best,c.st);if(Math.random()<.15)c.ko++}else{c.st=0;c.l=(c.l||0)+1}botPts(c,win)});const p=myPos();if((S.lbh||[]).slice(-1)[0]!=p)S.lbh=[...(S.lbh||[]),p].slice(-30);crown();save()}
@@ -390,7 +390,7 @@ huerto:()=>{const l=ALL.filter(i=>i.hu==1),n=l.filter(i=>S.own[i.id]).length;ret
 top:()=>bar('Ranking global')+topView(),
 comp:()=>bar('Competidor')+compView(),
 me:()=>bar('Mi cuenta')+meView(),
-menu:()=>bar()+cv(360,190,(g,t)=>{for(let i=0;i<9;i++)el(g,(i*53+t*12)%400-20,30+i*37%90,2+i%3,'#fff6');for(let i=0;i<13;i++){const x=i*30,y=8+Math.sin(i/12*3.14)*12;box(g,x-6,y,12,13,[0,0,7,7],['#ff5c5c','#ffd23f','#2ee6a8','#3da5ff'][i%4]);glow(g,x+15,y+2,6+Math.sin(t*4+i)*3,'#ffd23f')}raccoon(g,80,75,1.5,t);car(g,paintOf(it(S.eq.car)),S.eq.st,240+Math.sin(t)*14,150+Math.sin(t*9),0,1,t,1,{d:S.eq.d});box(g,0,177,360,8,4,'#160f45')})+`<h1 style="text-align:center">AUTOS<br>CHOKONES</h1>${btn('play','JUGAR','big')}<div class="grid">${[['garage','🔧 Garaje'],['col','📚 Colección'],['wheel','🎡 Ruleta'],['ranks','🏅 Rango'],['batallas','📜 Batallas'],['tor','🏆 Torneos'],['set','⚙️ Ajustes'],['top','🌎 Ranking'],['me','👤 Mi cuenta']].map(a=>btn('go:'+a[0],a[1])).join('')}</div><p style="text-align:center">AUTOS CHOKONES<br>VERSIÓN 1.38</p>`,
+menu:()=>bar()+cv(360,190,(g,t)=>{for(let i=0;i<9;i++)el(g,(i*53+t*12)%400-20,30+i*37%90,2+i%3,'#fff6');for(let i=0;i<13;i++){const x=i*30,y=8+Math.sin(i/12*3.14)*12;box(g,x-6,y,12,13,[0,0,7,7],['#ff5c5c','#ffd23f','#2ee6a8','#3da5ff'][i%4]);glow(g,x+15,y+2,6+Math.sin(t*4+i)*3,'#ffd23f')}raccoon(g,80,75,1.5,t);car(g,paintOf(it(S.eq.car)),S.eq.st,240+Math.sin(t)*14,150+Math.sin(t*9),0,1,t,1,{d:S.eq.d});box(g,0,177,360,8,4,'#160f45')})+`<h1 style="text-align:center">AUTOS<br>CHOKONES</h1>${btn('play','JUGAR','big')}<div class="grid">${[['garage','🔧 Garaje'],['col','📚 Colección'],['wheel','🎡 Ruleta'],['ranks','🏅 Rango'],['batallas','📜 Batallas'],['tor','🏆 Torneos'],['set','⚙️ Ajustes'],['top','🌎 Ranking'],['me','👤 Mi cuenta']].map(a=>btn('go:'+a[0],a[1])).join('')}</div><p style="text-align:center">AUTOS CHOKONES<br>VERSIÓN 2.0</p>`,
 tut:()=>{const s=TUT[tstep];return bar('Tutorial')+`<div class="card">${cv(360,160,(g,t)=>{raccoon(g,45,70,.9,t);const x=tstep?220:170+Math.sin(t*2)*25;if(tstep==0||tstep==2){car(g,it('a0'),['p0'],x,130,0,1,t);car(g,it('a2'),['c0'],320,130,Math.max(0,Math.sin(t*2))*2,-1,t)}else{g.save();g.translate(160,40);g.scale(1.3,1.3);icon(g,it(s[2]),t);g.restore()}})}<h2>${tstep+1}. ${s[0]}</h2><p>${s[1]}</p>${btn('next',tstep<6?'Siguiente':'Recibir mi equipo')}</div>`},
 garage:()=>{const c=it(draft.car),s=stats(draft,lv),own=t=>CAT[t].filter(i=>S.own[i.id]);return bar('Garaje')+`<div class="card">${cv(300,190,(g,t)=>{workshop(g,t);g.save();g.globalAlpha=.07;g.translate(150,168);g.scale(1.6,-1);car(g,paintOf(c),draft.st,0,0,0,1,t,Math.abs(Math.cos(rot))<.2?.2:Math.cos(rot));g.restore();g.save();g.translate(150,140);g.scale(1.6,1.6);const f=Math.cos(rot);car(g,c,draft.st,0,0,0,1,t,Math.abs(f)<.2?.2:f,{d:draft.d});const F=Math.abs(f)<.2?.2:f;(gl?[]:mounts(c)).forEach(([mx,my],k)=>{g.beginPath();g.arc(mx*F,my-16,7+Math.sin(t*5),0,7);g.lineWidth=1.5;g.strokeStyle=selm===k?'#2ee6a8':held?'#ffd23f':'#fff8';g.stroke()});g.restore();if(s.set){for(let i=0;i<12;i++)el(g,150+Math.cos(t*2+i)*125,95+Math.sin(t*2+i)*70,3,'#ffd23f')}},'gar')}${btn('rot','↻ Girar')}<br><b>❤️ ${s.hp} 🛡 ${s.res.toFixed(2)} ⚔️ +${Math.round((s.atk-1)*100)}% 🔷 ${s.sh}</b>${draft.sh?'<br>Escudo: '+it(draft.sh).n:''}${s.set?'<br>✨ Conjunto Solar activado':''}<div class="row">${mounts(c).map(([x],k)=>btn('mt:'+k,`${k+1}. ${spot(x)}: ${draft.st[k]?it(draft.st[k]).n:'libre'}`)).join('')+(selm!=null?btn('rm','Retirar pieza'):'')}</div></div><div class="row">${['a Autos','c Cañones','b Bombas','p Palas','s Sierras','d Choferes','e Escudos'].map(x=>btn('tab:'+x[0],x.slice(2))).join('')}</div><div class="grid">${own(tab).map(i=>itemCard(i,`<small>${info(i)}</small><br>`+btn('use:'+i.id,draft.st.includes(i.id)?'Instalada':draft.sh==i.id?'Quitar':draft.car==i.id||draft.d==i.id?'En uso':held==i.id?'Elegida':'cbp'.includes(i.t)?'Elegir':'Equipar','',draft.st.includes(i.id)))).join('')}</div>`},
 col:()=>bar('Colección')+btn('go:huerto','🌿 Huerto Salvaje — Colección ÚLTIMATE','big')+`<div class="row">${['a Bases','c Cañones','b Bombas','p Palas','s Sierras','d Choferes','e Escudos'].map(x=>btn('tab:'+x[0],x.slice(2)+` <small style="font-size:11px;opacity:.75">${CAT[x[0]].filter(i=>!i.excl&&S.own[i.id]).length}/${CAT[x[0]].filter(i=>!i.excl).length}</small>`)).join('')}</div><div class="grid">${[...CAT[tab]].sort((a,b)=>!S.own[a.id]-!S.own[b.id]||a.r-b.r).map(i=>{const o=S.own[i.id],need=o&&NEED[o.l-1];return itemCard(i,`<small>${info(i)}<br>`+(o?`Nivel ${o.l}, cartas ${o.c}${need?'/'+need:' (guardadas)'}</small><br>`+(need?`<progress max="${need}" value="${o.c}"></progress><br>`+btn('fuse:'+i.id,'⚡ Fusionar'):'Nivel máximo'):`${i.fest?'Exclusivo de '+i.fest:i.pm?'Exclusivo del PASE MAPATE':'Se consigue en sobres o tienda'+(i.r==4?' y ruleta':'')}</small>`),!o)}).join('')}</div>`,
@@ -398,7 +398,7 @@ fuse:()=>{const i=it(fid),o=S.own[fid],max=o.l>=10,n=NEED[o.l-1],k=COST[o.l-1],a
 shop:()=>(S.shop.length<10&&(newShop(),save()),bar('Tienda'))+`${reveal(got)}<p>Las ofertas cambian después de cada combate.</p><div class="grid">${S.shop.map((o,k)=>{const i=it(o.id),p=price(o);return itemCard(i,o.sold?'Vendido':(S.own[i.id]?'':'Desbloquea, ')+'×'+(o.n||1)+' cartas'+'<br>'+btn('buy:'+k,'🪙 '+p,'',S.coins<p))}).join('')}</div>`,
 wheel:()=>bar('Ruleta')+`<div style="text-align:center;font-size:30px">🔻</div><div id="wheel" style="transform:rotate(${wrot}deg);background:conic-gradient(${SL.map((s,i)=>(i>7?'#c77800':i%2?'#ff5c5c':'#5546c9')+` ${i*360/11}deg ${(i+1)*360/11}deg`).join()})">${SL.map((s,i)=>`<span style="transform:rotate(${(i+.5)*360/11}deg) translateY(-76px)"><b>${s[0]}</b></span>`).join('')}</div><h2 id="cd" style="text-align:center"></h2><div class="row">${btn('spin:free','Girar gratis','',busy)}${btn('spin:pay','Girar por 🪙2000','',busy||S.coins<2000)}</div><p>Sobre básico 8 %, raro 2,5 %, legendario 0,3 %. ÚLTIMATE 0,5 %.</p><h2>Mis sobres</h2>${Object.entries(SOB).map(([k,n])=>btn('sobre:'+k,`🎁 ${n} (${S.sobres[k]})`,'',!S.sobres[k])).join('')}`,
 ranks:()=>bar('Rangos')+`<div class="card">${badge(rank(),90)}<h2>${rname(rank())}: ${S.pts}/${need(rank()||1)}</h2>${rank()==40?'Rango máximo':'Gana: +1. Pierde: −1.'}<p>${rank()<40?'Para ascender: '+(need(rank()||1)-S.pts)+' puntos. ':''}${rank()>1?'Para descender: '+(5+S.pts)+' puntos.':''}</p></div><div class="grid">${Array.from({length:40},(_,i)=>`<div class="card" style="opacity:${rank()>i?1:.55}">${badge(i+1,64)}<br><b>${rname(i+1)}</b></div>`).join('')}</div>`,
-set:()=>bar('Ajustes')+`<div class="card"><h2>MI PROGRESO</h2><p>Copia tu código y guárdalo (por ejemplo, en un chat contigo). Pégalo aquí para recuperar todo en otro celular o versión.</p>${btn('exp','Copiar mi código')}<textarea id="code" rows="4" style="width:100%" placeholder="Pega aquí tu código">${codeTxt}</textarea>${btn('imp','Restaurar progreso')}<p>${codeMsg}</p></div>`+`<div class="card"><h2>AUDIO</h2>${btn('mus','Silenciar música: '+(S.mus?'no':'sí'))}${btn('sfx','Silenciar efectos: '+(S.sfx?'no':'sí'))}${[['vm','Música',S.vm??.5],['vs','Efectos',S.vs??S.vol],['ve','Motores',S.ve??.4],['vi','Interfaz',S.vi??.4]].map(a=>`<p>${a[1]}<br><input type="range" aria-label="${a[1]}" min="0" max="1" step=".05" value="${a[2]}" oninput="S.${a[0]}=+this.value;mix();save()"></p>`).join('')}<p>Escuchar</p>${[['mus','Música'],['eng','Motor'],['boom','Explosión'],['card','Carta'],['ui','Botón']].map(a=>btn('prev:'+a[0],a[1])).join('')}${btn('tut','Ver tutorial')}<p>AUTOS CHOKONES, VERSIÓN 1.38</p><p>Victorias ${S.w}, derrotas ${S.l}, racha ${S.st}, mejor racha ${S.best}, daño total ${S.dmg}</p>${btn('reset',busy=='r'?'Toca otra vez para borrar todo':'Reiniciar partida')}</div>`,
+set:()=>bar('Ajustes')+`<div class="card"><h2>MI PROGRESO</h2><p>Copia tu código y guárdalo (por ejemplo, en un chat contigo). Pégalo aquí para recuperar todo en otro celular o versión.</p>${btn('exp','Copiar mi código')}<textarea id="code" rows="4" style="width:100%" placeholder="Pega aquí tu código">${codeTxt}</textarea>${btn('imp','Restaurar progreso')}<p>${codeMsg}</p></div>`+`<div class="card"><h2>AUDIO</h2>${btn('mus','Silenciar música: '+(S.mus?'no':'sí'))}${btn('sfx','Silenciar efectos: '+(S.sfx?'no':'sí'))}${[['vm','Música',S.vm??.5],['vs','Efectos',S.vs??S.vol],['ve','Motores',S.ve??.4],['vi','Interfaz',S.vi??.4]].map(a=>`<p>${a[1]}<br><input type="range" aria-label="${a[1]}" min="0" max="1" step=".05" value="${a[2]}" oninput="S.${a[0]}=+this.value;mix();save()"></p>`).join('')}<p>Escuchar</p>${[['mus','Música'],['eng','Motor'],['boom','Explosión'],['card','Carta'],['ui','Botón']].map(a=>btn('prev:'+a[0],a[1])).join('')}${btn('tut','Ver tutorial')}<p>AUTOS CHOKONES, VERSIÓN 2.0</p><p>Victorias ${S.w}, derrotas ${S.l}, racha ${S.st}, mejor racha ${S.best}, daño total ${S.dmg}</p>${btn('reset',busy=='r'?'Toca otra vez para borrar todo':'Reiniciar partida')}</div>`,
 fight:()=>`<div class="hud">${['p','q'].map((k,n)=>`<div class="hp ${k}" id="box${n}"><b>${n?rico(B.rk)+' '+B.name:'🦝 '+nick()}</b><small> ${B[k].c.n}</small><div class="bar"><i id="tr${n}"></i><i class="ok" id="hp${n}"></i><span id="nu${n}"></span></div><em id="dm${n}"></em></div>`).join('')}</div><p class="pill" id="tm"></p>${cv(360,300,draw)}<div class="log"><b>Historial de combate</b><div id="log"><small>Aún no hay golpes</small></div></div><p><b>${MAPS[B.sc]}</b> · ${rname(B.rk)}</p><p class="pill">Rival: ${B.q.st.filter(Boolean).map(i=>it(i).n+' nv.'+B.q.lvf(i)).join(', ')}. Chofer: ${it(B.q.e.d).n}${B.pow<1?`. Fuerza en esta liga: ${Math.round(B.pow*100)} %`:''}</p>`,
 hist:()=>bar()+`<div class="card">${fullLog()}${btn('go:res','Volver a resultados')}</div>`,
 tor:()=>bar('Torneos')+torView(),
@@ -446,7 +446,7 @@ for(let k=0;k<300&&C.length<40;k++){const c=build(rk);if(valid(c)&&!recent.some(
 while(!C.length){const c=build(rk);if(valid(c))C.push(c)}
 const gap=c=>Math.abs(Math.log(power(c,id=>c.lvls[id])/goal));C.sort((u,v)=>gap(u)-gap(v));const b=C[Math.random()*Math.min(3,C.length)|0];
 b.name=pick(names);const top=table().slice(0,20).filter(c=>!c.me&&c.rk==rk);if(top.length&&Math.random()<.3){const c=pick(top);b.name=c.n;b.lbk=c.k}
-S.hist=[...S.hist,{car:b.car,key:b.key,name:b.name}].slice(-30);return b}
+if(Math.random()<(b.rk>=30?.08:b.rk>=25?.03:0)){const i=b.st.findIndex(x=>x&&'cpb'.includes(x[0])),k=Math.random()<.5||i<0?'d':'w',old=k=='d'?b.d:b.st[i],nw=k=='d'?'d900':old[0]+'900';b.lvls[nw]=b.lvls[old];if(k=='d')b.d=nw;else b.st[i]=nw}S.hist=[...S.hist,{car:b.car,key:b.key,name:b.name}].slice(-30);return b}
 function botDet(){const b=B.bot,d=B.dif,row=i=>`<p>${it(i).n} · <span style="color:${RC[it(i).r]}">${RN[it(i).r]}</span> · Nv ${b.lvls[i]}</p>`;
 return `<div class="card"><h2>${b.name}</h2><p>${b.rk?rico(b.rk):''} ${rname(b.rk)}<br><b>${d>0?'🔺 Una división superior':d<0?'🔻 Una división inferior':'🟰 Tu misma división'}</b><br>Estilo: ${b.sty}</p>${cv(240,110,g=>car(g,it(b.car),b.st,120,90,0,-1,performance.now()/1000,1,{d:b.d}))}${[b.car,b.d,...b.st.filter(Boolean)].map(row).join('')}</div>`}
 function start(tb,tor){const b=tb||rankedBot(),dif=b.rk-(rank()||0);delete S.next;save();
@@ -621,6 +621,8 @@ const start0=start;start=(tb,tor)=>{start0(tb,tor);if(isKing())flash('👑 EL ME
 document.head.insertAdjacentHTML('beforeend',`<style>.rey{background:linear-gradient(90deg,#ffd23f,#ff8fd0,#7de3ff,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}.marco{border:5px double #ffc400}.corona,.trofeo{display:inline-block;font-size:2em;animation:cor 1.6s ease-in-out infinite alternate}@keyframes cor{to{transform:translateY(-6px);filter:hue-rotate(90deg)}}#ann{position:fixed;inset:0;z-index:99;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;color:#fff;text-align:center}#ann .box1{border:4px solid #ffc400;border-radius:18px;background:#211650;padding:16px;box-shadow:0 0 35px #ffc400;animation:cor 1s 3 alternate}.flash1{position:fixed;top:35%;left:8px;right:8px;z-index:90;pointer-events:none;text-align:center;font:900 24px sans-serif;color:#ffd23f;background:#160f45e0;padding:14px;border-radius:14px}@media(prefers-reduced-motion:reduce){.corona,.trofeo,#ann .box1{animation:none}}</style>`);
 /* v1.27: centro de NOTICIAS. Registrar SOLO cambios ya implementados. Editar una noticia: mismo id. */
 const NEWS=[
+{id:'v200',f:'2026-12-31',c:'act',imp:1,t:'Versión 2.0 🦉',d:'Llega la rareza CAMPEÓN, el Sobre Mapache y las repeticiones.'},
+{id:'v138-campeones-bots',f:'2026-12-31',c:'act',imp:0,t:'Rivales CAMPEÓN 🦉',d:'Algunos bots de rango alto ya usan objetos CAMPEÓN. Repeticiones corregidas.'},
 {id:'v138-guia',f:'2026-12-30',c:'act',imp:1,t:'¡Llega el Guía Mapache! 🦝',d:'Aprende a jugar paso a paso. Vuelve a consultarlo en Ajustes ▸ GUÍA MAPACHE.'},
 {id:'v138-obligatoria',f:'2026-12-30',c:'act',imp:0,t:'Actualización obligatoria 1.38 🔄',d:'El juego comprueba la versión mínima y pide actualizar si la tuya es antigua. Tu progreso se conserva.'},
 {id:'v138-palas',f:'2026-12-30',c:'bal',imp:0,t:'Palas más justas 🥄',d:'Los golpes simultáneos ya no suman un giro sin límite y al levantarte tienes 1 segundo de protección parcial. Cada pala conserva su fuerza.'},
@@ -1423,6 +1425,138 @@ if(wa){const d=document.createElement('div');d.textContent='⚠️ Para no perde
 NEWS.push({id:'v137',f:'2026-12-29',c:'act',imp:1,t:'Tu progreso, más protegido',d:'Doble almacenamiento, copias de seguridad y respaldo en archivo. Revisa Estado de guardado en Ajustes.'});
 })();
 </script>
+<script id="campeon-buho">
+(()=>{
+RN.push('CAMPEÓN');RC.push('#2ff3d0');SH[900]=[[[-56,8],[-62,-22],[-44,-12],[-30,-18],[-8,-14],[16,-12],[26,-30],[32,-17],[44,-28],[46,-12],[58,-2],[54,10]],[[-28,-15],[-20,-32],[-6,-39],[10,-32],[16,-12]]];
+const G='#ffd978',D='#0b4f55',I='#fff6da';
+const add=(t,n,val,o)=>{const x={id:t+'900',t,n:n+' del Búho',r:5,excl:1,hu:0,fest:'Sobre Mapache',camp:1,val,col:D,frase:'Guardián nocturno CAMPEÓN',...o};CAT[t].push(x);ALL.push(x)};
+add('a','Auto Real',235000,{hp:580,res:1.65,pes:1.4,vel:64,slot:5,h:30,wr:16,deco:0});
+add('d','Chófer Oráculo',180000,{hp:125,atk:.2});
+add('c','Cañón Astral',150000,{dmg:48,cd:1.4,rng:295,tiros:1});
+add('p','Pala Plumaje',120000,{spin:12,fza:4.9,res:.27,vida:100});
+add('b','Bomba Luna',100000,{dmg:245,rad:92});
+const poly=(g,p,c)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.fill()};
+const eyes=(g,x,y,s,t)=>{[-1,1].forEach(k=>{el(g,x+k*s,y,s,G);el(g,x+k*s,y,s*.65,I);el(g,x+k*s,y,s*(.3+.08*Math.sin(t*3)),D);poly(g,[[x+k*s*.3,y-s],[x+k*s*2.3,y-s*1.9],[x+k*s*1.6,y-s*.3]],G)});poly(g,[[x-s*.45,y+s*.6],[x+s*.45,y+s*.6],[x,y+s*1.7]],'#f29a2e')};
+const feathers=(g,x,y,k,t)=>{for(let j=0;j<5;j++)leaf(g,x,y+j*2,(k<0?3.14:0)-k*(.9-j*.22+.08*Math.sin(t*4+j)),26-j*3,j%2?G:'#1fa39a')};
+const spark=(g,x,y,R,t)=>{for(let j=0;j<4;j++){const a=t*1.6+j*1.57;el(g,x+Math.cos(a)*R,y+Math.sin(a)*R*.6,1.8,I)}};
+const C=car;car=function(g,c,st,x,y,ang,dir,t,face=1){C.apply(this,arguments);if(!c.camp)return;g.save();g.translate(x,y-18);g.scale(dir*face,1);g.rotate(-ang);feathers(g,-24,-8,-1,t);eyes(g,33,-3,7,t);box(g,-40,9,78,3,1,G);spark(g,0,-6,58,t);g.restore()};
+const Dr=driver;driver=function(g,x,y,d,t){Dr.apply(this,arguments);if(!d.camp)return;g.save();eyes(g,x,y-1,8,t);poly(g,[[x-15,y-19],[x-10,y-34],[x-3,y-24],[x,y-38],[x+3,y-24],[x+10,y-34],[x+15,y-19]],G);el(g,x,y-27,3,'#2ff3d0');g.restore()};
+const Ca=cannon;cannon=function(g,x,y,c,rec=0){Ca.apply(this,arguments);if(!c.camp)return;const t=Date.now()/600;g.save();[0,9,18].forEach(k=>box(g,x-8+k-rec,y-9,3,18,1,G));feathers(g,x-10-rec,y-4,-1,t);el(g,x+28-rec,y,6,G);el(g,x+28-rec,y,3,'#2ff3d0');g.restore()};
+const Sh=shovel;shovel=function(g,x,y,p,a){Sh.apply(this,arguments);if(!p.camp)return;const t=Date.now()/500;g.save();feathers(g,x,y,1,t);el(g,x,y,7,G);el(g,x,y,4,D);spark(g,x,y,18,t);g.restore()};
+const Bo=bomb;bomb=function(g,x,y,b){Bo.apply(this,arguments);if(!b.camp)return;const t=Date.now()/400;g.save();glow(g,x,y,24,'#2ff3d0',.35);eyes(g,x,y,4.5,t);spark(g,x,y,17,t);g.restore()};
+})();
+</script>
+<script id="mapache-f1">
+(()=>{
+try{const r=localStorage.getItem('chokones.v1');if(r&&!localStorage.getItem('chokones.bak_campeon'))localStorage.setItem('chokones.bak_campeon',r)}catch(e){}
+const M=()=>S.mapache||(S.mapache={n:0,claim:{}});
+const sets=()=>{const g={};ALL.filter(i=>i.r==4&&'adpbc'.includes(i.t)&&(i.fest||i.pm)).forEach(i=>{const k=i.fest||'Pase Mapate';((g[k]=g[k]||{})[i.t]=g[k][i.t]||[]).push(i.id)});return Object.values(g)};
+const reqs=()=>{const t=tr();return [['Magister Estrella',!!t.me],['Magister PAKE',!!t.pa],['Magister Absoluto',!!t.ab],['Un conjunto ÚLTIMATE completo (5 piezas)',sets().some(g=>[...'adpbc'].every(k=>g[k]&&g[k].some(id=>S.own[id])))]]};
+const fest=(d=new Date())=>{const v=(d.getMonth()+1)*100+d.getDate(),f=[['halloween','Halloween',1027,1102],['navidad','Navidad',1215,1225],['valentin','San Valentín',212,216]].find(f=>v>=f[2]&&v<=f[3]);return f&&{key:f[0]+d.getFullYear(),n:f[1]}};
+const html=()=>{const f=fest(),m=M();return `<div class="card" style="border:3px solid #b9c2d6"><h2>🦝 Sobre Mapache: ${m.n}</h2><p>5 cartas. Con los 4 requisitos: 2% de CAMPEÓN por sobre. Sin ellos: 0%.</p>${m.n?'<button class="big" data-mo="1">Abrir sobre</button>':''}${m.last?'<p>Último sobre:<br>'+m.last.map(id=>`<span style="color:${RC[it(id).r]}">${it(id).n} · ${RN[it(id).r]}${it(id).val?' · valor '+it(id).val:''}</span>`).join('<br>')+'</p>':''}${f&&!m.claim[f.key]?`<button class="big" data-mp="1">🎁 Reclamar regalo de ${f.n}</button>`:''}<p><b>Requisitos CAMPEÓN</b><br>${reqs().map(r=>(r[1]?'✅ ':'🔒 ')+r[0]).join('<br>')}</p></div>`};
+const open=()=>{const m=M();if(m.n<1||!canSave)return;const c=[0,1,2,3,4].map(()=>roll().id);if(reqs().every(r=>r[1])&&Math.random()<.02){const all=ALL.filter(i=>i.camp),left=all.filter(i=>!S.own[i.id]);c[Math.random()*5|0]=pick(left.length?left:all).id}m.n--;c.forEach(id=>give(id,it(id).camp?1:qty(it(id).r)));m.last=c;save();go('menu')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-mo]'))open()});
+const menu=V.menu;V.menu=()=>menu()+html();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mp]'),f=fest(),m=M();if(!b||!f||m.claim[f.key]||!canSave)return;m.claim[f.key]=1;m.n++;save();go('menu')});
+const rec=record,done=new WeakSet();record=function(){const out=rec.apply(this,arguments);if(B&&!done.has(B)){done.add(B);if(Math.random()<.009){M().n++;save();setTimeout(()=>alert('🦝 ¡Conseguiste un Sobre Mapache!'),400)}}return out};
+if(typeof scr!='undefined'&&scr=='menu')go('menu');
+})();
+</script>
+<script id="poder-buho">
+(()=>{
+const U=()=>S.buho||(S.buho={d:0,p:0,h:0}),COST=[2000,4000,7000,11000,16000],CD=5,DUR=2.2;
+const has=()=>B&&B.p.e.car=='a900'&&B.p.e.d=='d900'&&['c900','p900','b900'].every(id=>B.p.e.st.includes(id));
+const use=()=>{if(scr!='fight'||!has()||B.end||B.owl||B.t-(B.owlAt||0)<CD)return;B.owl={t0:B.t,hit:0}};
+const btnEl=document.createElement('button');btnEl.hidden=true;btnEl.onclick=use;
+btnEl.style.cssText='position:fixed;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:80;width:84px;height:84px;border-radius:50%;border:4px solid #ffd978;background:#0b4f55;color:#fff6da;font:900 14px Nunito,sans-serif';
+btnEl.id='btnBuho';document.head.insertAdjacentHTML('beforeend','<style>@keyframes buhoListo{50%{transform:scale(1.1);box-shadow:0 0 24px #2ff3d0}}#btnBuho:not(:disabled){animation:buhoListo 1s infinite}</style>');
+document.body.appendChild(btnEl);
+setInterval(()=>{const on=scr=='fight'&&!!has();btnEl.hidden=!on;if(!on)return;const w=Math.ceil(CD-(B.t-(B.owlAt||0)));btnEl.disabled=!!B.owl||w>0;btnEl.style.opacity=btnEl.disabled?.55:1;btnEl.textContent=B.owl?'🦉 ¡Vuela!':w>0?'🦉 '+w+' s':'🦉 PICOTAZO'},150);
+const up=update;update=function(dt,t){up.apply(this,arguments);const o=B&&B.owl;if(!o)return;if(B.end){B.owl=null;return}const k=(B.t-o.t0)/DUR,u=U();
+if(k>=.75&&!o.hit){o.hit=1;const {p,q}=B;hurt(p,q,350+25*u.d,'d900');q.vx=(q.vx||0)+p.dir*(80+40*u.p);p.hp=Math.min(p.max,p.hp+20*u.h)}
+if(k>=1){B.owl=null;B.owlAt=B.t}};
+const C=car;car=function(g,c,st,x,y,ang,dir,t,face=1,drv){const o=B&&B.owl;if(scr!='fight'||!o||c!==B.p.c)return C.apply(this,arguments);
+const k=Math.min(1,(B.t-o.t0)/DUR),open=Math.min(1,k/.3),dive=k<.45?0:k<.75?(k-.45)/.3:(1-k)/.25,lift=90*Math.min(1,Math.max(0,(k-.2)/.25))*(k<.45?1:1-dive*.8)*(k<.75?1:(1-k)/.25);
+const nx=x+(B.q.x-B.p.x-dir*55)*dive*dive,ny=y-lift,face2=dir*face,flap=Math.sin(B.t*16)*.35;
+const wing=(s,col,len)=>{g.save();g.translate(nx+s*14,ny-30);g.scale(s,1);g.rotate(-.35+flap);for(let j=0;j<6;j++)leaf(g,0,j*3,-.5+j*.2,len*open*(1-j*.09),j%2?'#ffd978':col);g.restore()};
+if(k<.3)glow(g,nx,ny-20,70*open+20,'#2ff3d0',.5);wing(-1,'#0b4f55',80);
+C.call(this,g,c,st,nx,ny,ang+(k>.45&&k<.75?-.25*face2:0),dir,t,face,drv);wing(1,'#1fa39a',62);
+g.save();g.translate(nx+face2*30,ny-24);g.scale(open,open);[-1,1].forEach(s=>{el(g,s*10,0,12,'#fff6da');el(g,s*10,0,6,'#ffd978');el(g,s*10,0,3,'#10222a')});g.fillStyle='#f29a2e';g.beginPath();g.moveTo(-6,7);g.lineTo(6,7);g.lineTo(face2*(k>.7&&k<.85?20:4),22);g.fill();g.restore()};
+const card=()=>{if(!['a900','d900','c900','p900','b900'].some(i=>S.own[i]))return '';const u=U(),row=(k,n,v)=>`<p>${n}: <b>${v}</b> (nivel ${u[k]}/5)<br>${u[k]<5?`<button data-bu="${k}"${S.coins<COST[u[k]]?' disabled':''}>Mejorar 🪙${COST[u[k]]}</button>`:'Máximo'}</p>`;
+return `<div class="card" style="border:3px solid #ffd978;background:#0b4f55;color:#fff6da"><h2>🦉 Mejoras CAMPEÓN</h2>${row('d','Daño base',350+25*u.d)}${row('p','Potencia de empuje',80+40*u.p)}${row('h','Plumas curativas',20*u.h)}</div>`};
+V.campeon=()=>bar('Mejoras CAMPEÓN')+(card()||'<p>Consigue un objeto CAMPEÓN del Búho para usar este apartado.</p>');
+const menu=V.menu;V.menu=()=>menu()+btn('go:campeon','🦉 Mejoras CAMPEÓN');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bu]');if(!b||!canSave)return;const u=U(),k=b.dataset.bu,c=COST[u[k]];if(u[k]>=5||S.coins<c)return;S.coins-=c;u[k]++;save();go('campeon')});
+})();
+</script>
+<script id="logros-campeon">
+(()=>{
+const L=()=>S.lg4||(S.lg4={ach:{},top:0});
+const mc=CAT.d.find(d=>d.n=='MAPACHE');if(mc){mc.hp=140;mc.atk=.22;mc.frase+=' · Instinto: recupera 90 de vida una vez por batalla al bajar del 30%'}
+const up=update;update=function(dt,t){up.apply(this,arguments);const p=B&&B.p;if(mc&&p&&!B.end&&!B.inst&&p.e.d==mc.id&&p.hp>0&&p.hp<p.max*.3){B.inst=1;p.hp=Math.min(p.max,p.hp+90);fxs(p.x,220-p.y,'#ff4545',24)}};
+const own=i=>!!S.own[i.id];
+const fests=()=>{const g={};ALL.filter(i=>i.fest&&!i.camp&&'adpbc'.includes(i.t)).forEach(i=>{const s=g[i.fest]=g[i.fest]||{};(s[i.t]=s[i.t]||[]).push(i)});return Object.values(g).filter(s=>[...'adpbc'].every(k=>s[k]))};
+const n=(a,f)=>`${a.filter(f).length}/${a.length}`;
+const DEF=[['gar','Garage de Autos','🏎️',()=>ALL.filter(i=>i.t=='a'),own],['fes','Festividad Inusual','🎊',fests,s=>[...'adpbc'].every(k=>s[k].some(own))],['col','Coleccionista','📚',()=>ALL,own]];
+const check=()=>{if(!canSave)return;const l=L();let ch=0;const win=k=>{l.ach[k]=new Date().toLocaleDateString('es');ch=1};
+DEF.forEach(([k,,,list,f])=>{const a=list();if(!l.ach[k]&&a.length&&a.every(f)){win(k);if(k=='col'){S.fp=(S.fp||0)+100;S.fpu=(S.fpu||0)+50;S.coins+=1000}}});
+if(S.rk&&myPos()==1){if(!l.top){l.top=Date.now();ch=1}else if(!l.ach.top&&Date.now()-l.top>=864e6){win('top');S.coins+=2000}}else if(l.top){l.top=0;ch=1}
+if(ch)save()};
+window.LG4=()=>DEF.concat([['top','Gran Campeón','👑']]).filter(d=>L().ach[d[0]]).map(d=>[d[1],d[2],'Logro CAMPEÓN',L().ach[d[0]]]);
+const menu=V.menu;V.menu=()=>{check();const l=L(),days=l.top?Math.floor((Date.now()-l.top)/864e5):0;return menu()+`<div class="card"><h2>Logros nuevos</h2>${DEF.map(([k,name,e,list,f])=>`<p>${l.ach[k]?'✅':e} ${name}: ${n(list(),f)}</p>`).join('')}<p>${l.ach.top?'✅':'👑'} Gran Campeón: ${l.ach.top?10:days}/10 días en el número 1</p></div>`};
+setInterval(()=>{if(scr!='fight')check()},5000);
+})();
+</script>
+<script id="pase-mapache">
+(()=>{
+const cost=l=>Math.round((200+5*l+.04*l*l)/10)*10,level=()=>{let x=S.pm&&S.pm.s===2?S.pm.xp:0,l=0;while(l<120&&x>=cost(l+1))x-=cost(++l);return l};
+const M=()=>S.mapache||(S.mapache={n:0,claim:{}});
+const view=V.pase;V.pase=()=>{const h=view(),l=level();return h+`<div class="card" style="border:3px solid #2ff3d0"><h2>🦝 Recompensas especiales: Sobre Mapache</h2>${[20,60,100].map(n=>M().claim['pm2_'+n]?`<p>✅ Nivel ${n}: reclamado</p>`:`<p><button data-mpm="${n}"${l<n?' disabled':''}>${l<n?'🔒':'🎁'} Nivel ${n}: Sobre Mapache</button></p>`).join('')}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mpm]');if(!b||!canSave)return;const n=+b.dataset.mpm,m=M(),k='pm2_'+n;if(![20,60,100].includes(n)||level()<n||m.claim[k])return;m.claim[k]=1;m.n++;save();go('pase')});
+})();
+</script>
+<script id="actividades-mapache">
+(()=>{
+const M=()=>S.mapache||(S.mapache={n:0,claim:{}});
+const week=()=>Math.floor((Date.now()/864e5+3)/7),GOAL=12;
+const fest=()=>{const d=new Date(),v=(d.getMonth()+1)*100+d.getDate(),f=[['halloween','Halloween',1027,1102],['navidad','Navidad',1215,1225],['valentin','San Valentín',212,216]].find(f=>v>=f[2]&&v<=f[3]);return f&&{key:f[0]+d.getFullYear(),n:f[1]}};
+const tick=()=>{if(!canSave)return;const m=M();let ch=0;
+const t=S.v2?S.v2.w+S.v2.l:0;if(m.v2n==null){m.v2n=t;ch=1}else if(t>m.v2n){m.v2n=t;ch=1}
+const w=week();if(w%4==0){let c=m.ch;if(!c||c.week!=w){c=m.ch={week:w,n:0,w:S.w,l:S.l};ch=1}if(S.l>c.l){c.n=0;c.l=S.l;c.w=S.w;ch=1}else if(S.w>c.w){c.n=Math.min(GOAL,c.n+S.w-c.w);c.w=S.w;ch=1}}
+if(ch)save()};
+const html=()=>{const f=fest(),m=M(),w=week(),c=m.ch;let h='';if(f&&!m.claim[f.key])h+=`<p><button data-mpa="fest">🎁 Reclamar Sobre Mapache de ${f.n}</button></p>`;if(w%4==0&&c&&c.week==w)h+=`<p><b>Desafío extremo:</b> gana ${GOAL} partidas 1v1 seguidas (${c.n}/${GOAL}).</p>`+(m.claim['ch'+w]?'<p>✅ Sobre reclamado</p>':c.n>=GOAL?'<p><button data-mpa="ch">🎁 Reclamar Sobre Mapache</button></p>':'');return h?'<h2>🦝 Sobre Mapache</h2>'+h:''};
+const paint=()=>{const p=document.getElementById('n3');if(!p)return;let el=p.querySelector('#mpact');const h=html();if(!h){if(el)el.remove();return}if(!el){el=document.createElement('div');el.id='mpact';el.className='card';p.prepend(el)}if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mpa]');if(!b||!canSave)return;const m=M(),f=fest(),w=week();const k=b.dataset.mpa=='fest'?f&&f.key:m.ch&&m.ch.week==w&&m.ch.n>=GOAL&&'ch'+w;if(!k||m.claim[k])return;m.claim[k]=1;m.n++;save();paint()});
+setInterval(()=>{tick();paint()},1000);
+})();
+</script>
+<script id="repeticiones">
+(()=>{
+let db=null;const rq=indexedDB.open('chokones-replays',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('r',{keyPath:'id'});rq.onsuccess=()=>db=rq.result;
+const st=m=>db.transaction('r',m).objectStore('r'),all=()=>new Promise(res=>{if(!db)return res([]);const q=st('readonly').getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>b.id-a.id));q.onerror=()=>res([])});
+const pack=(v,d=0)=>{if(typeof v=='number')return Math.round(v*100)/100;if(v===null||typeof v!='object')return typeof v=='function'?undefined:v;if(v===B.p)return '~p';if(v===B.q)return '~q';if(v.id&&ALL.includes(v))return '~i'+v.id;if(d>3)return;if(Array.isArray(v))return v.map(x=>pack(x,d+1));return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,pack(x,d+1)]))};
+const unpack=v=>v=='~p'?B.p:v=='~q'?B.q:typeof v=='string'&&v.startsWith('~i')?it(v.slice(2)):Array.isArray(v)?v.map(unpack):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,unpack(x)])):v;
+const fighterData=f=>Object.fromEntries(Object.entries(f).filter(([k])=>!['e','c','s','lvf'].includes(k)).map(([k,x])=>[k,pack(x,1)]));
+const frame=()=>({t:pack(B.t),p:fighterData(B.p),q:fighterData(B.q),shots:pack(B.shots),fx:pack(B.fx),owl:pack(B.owl||null)});
+const side=f=>({e:JSON.parse(JSON.stringify(f.e)),l:Object.fromEntries((f.e.st||[]).filter(Boolean).map(i=>[i,f.lvf(i)]))});
+const snap=()=>{const r=B.log2||(B.log2={start:Date.now(),next:0,sides:[side(B.p),side(B.q)],fr:[]});if(B.t>=r.next){r.next=B.t+.1;r.fr.push(frame())}};
+const add=async x=>{if(!db)return;const kept=(await all()).filter(r=>r.saved).length;if(kept>=12){alert('Tienes 12 repeticiones protegidas. Elimina una para seguir grabando.');return}st('readwrite').put(x).onsuccess=async()=>{(await all()).filter(r=>!r.saved).slice(Math.min(7,12-kept)).forEach(r=>st('readwrite').delete(r.id))}};
+const up=update;update=function(dt,t){const v=B&&B.rep;if(!v){up.apply(this,arguments);if(B&&!B.end)snap();return}
+v.time+=dt;const f=v.data.duels[v.k].fr[Math.floor(v.time*10)];if(!f){v.k+1<v.data.duels.length?load(v.data,v.k+1):stop();return}B.t=f.t;Object.assign(B.p,unpack(f.p));Object.assign(B.q,unpack(f.q));B.shots=unpack(f.shots);B.fx=unpack(f.fx);B.owl=f.owl};
+const duel=()=>({sides:B.log2.sides,fr:B.log2.fr,sc:B.sc,name:B.name,ally:B.ally||'',mp:B.mp||0,cols:[B.p.c.col,B.q.c.col]});
+const fi=finish;finish=function(){const r=B&&B.log2;if(r&&B.v2&&!B.v2done){r.fr.push(frame());(B.v2.duels=B.v2.duels||[]).push({...duel(),dur:Math.round(B.t)})}const M=B&&B.v2,out=fi.apply(this,arguments);return out};
+const rec=record;record=function(){const out=rec.apply(this,arguments),r=B&&B.log2;if(r&&!r.done){r.done=1;const m=B.v2;let duels;if(m)duels=m.duels||[];else{r.fr.push(frame());duels=[{...duel(),dur:Math.round(B.t)}]}if(duels.length)add({id:r.start,saved:false,mode:m?'2v2':'1v1',win:m?!!arguments[0]:B.win,rk:B.rk,me:nick()+(m?' y '+m.mate.name:''),name:m?m.r1.name+' y '+m.r2.name:B.name,dur:duels.reduce((a,x)=>a+x.dur,0),duels})}return out};
+const exit=document.createElement('button');exit.textContent='✕ Salir de la repetición';exit.hidden=true;exit.style.cssText='position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;padding:12px;border-radius:12px;background:#160f45;color:#fff;border:2px solid #ffd23f';document.body.appendChild(exit);
+const stop=()=>{exit.hidden=true;B=null;go('batallas')};exit.onclick=e=>{e.stopPropagation();stop()};
+setInterval(()=>{if(!exit.hidden&&(!B||!B.rep||scr!='fight'))exit.hidden=true},300);
+const load=(x,k)=>{const u=x.duels[k],mk=(i,pos,dir)=>{const s=u.sides[i],e=JSON.parse(JSON.stringify(s.e)),f=fighter(e,pos,dir,id=>s.l[id]);Object.assign(f.e,s.e);f.c={...f.c,col:u.cols[i]};return f};
+B={rep:{time:0,data:x,k},p:mk(0,70,1),q:mk(1,290,-1),name:u.name,ally:u.ally||undefined,mp:u.mp,rk:x.rk,sc:u.sc,t:0,shots:[],fx:[],lit:[],end:0,log:[],pow:1};exit.hidden=false;go('fight')};
+const play=x=>load(x,0);
+const fill=async()=>{const el=document.getElementById('reps');if(!el)return;const list=(await all()).filter(r=>r.duels);el.innerHTML=`<h2>Repeticiones ${list.length}/12 · protegidas ${list.filter(r=>r.saved).length}</h2>`+(list.map(r=>`<div class="card"><p><b>${r.mode}, ${r.win?'victoria':'derrota'}</b>${r.saved?' 🔒':''}<br>${new Date(r.id).toLocaleString('es')}<br>${r.me} contra ${r.name}, ${r.dur} s</p><button data-rv="${r.id}">▶ Reproducir</button> ${r.saved?`<button data-rd="${r.id}">Eliminar</button>`:`<button data-rs="${r.id}">Guardar</button>`}</div>`).join('')||'<p>Juega una partida para grabarla.</p>')};
+const view=V.batallas;V.batallas=()=>{setTimeout(fill,50);return view()+'<div id="reps"></div>'};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rv],[data-rs],[data-rd]');if(!b)return;const d=b.dataset,x=(await all()).find(r=>r.id==(d.rv||d.rs||d.rd));if(!x)return;if(d.rv)return play(x);if(d.rs&&(await all()).filter(r=>r.saved).length>=12){alert('Ya tienes 12 partidas guardadas. Elimina una para guardar otra.');return}const s=st('readwrite');(d.rs?s.put({...x,saved:true}):s.delete(x.id)).onsuccess=fill});
+})();
+</script>
 <script id="pwa">
 (()=>{
 let ev=null,waiting=null,asked=false,later=false;
@@ -1432,23 +1566,39 @@ V.menu=()=>(ev?'<button class="big" onclick="event.stopPropagation();pwaInstall(
 window.pwaInstall=async()=>{if(!ev)return;const e=ev;ev=null;e.prompt();await e.userChoice;menu()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;menu()});
 addEventListener('appinstalled',()=>{ev=null;menu()});
-if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http'))return;
-const bar=document.createElement('div');
-bar.style.cssText='display:none;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:200;background:#160f45;border:2px solid #ffd23f;border-radius:14px;padding:8px;text-align:center';
-bar.innerHTML='<div>Hay una versión nueva de Autos Chokones</div><button>Actualizar ahora</button><button>Después</button>';
-document.body.appendChild(bar);
-const [yes,no]=bar.querySelectorAll('button');
-yes.onclick=e=>{e.stopPropagation();if(!waiting)return;asked=true;save();waiting.postMessage('actualizar')};
-no.onclick=e=>{e.stopPropagation();later=true};
-setInterval(()=>{bar.style.display=waiting&&!later&&scr!='fight'?'block':'none'},500);
-navigator.serviceWorker.addEventListener('controllerchange',()=>{if(asked)location.reload()});
-navigator.serviceWorker.register('service-worker.js').then(r=>{
- const found=w=>{if(w&&navigator.serviceWorker.controller)waiting=w};
- found(r.waiting);
- r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state=='installed')found(w)})});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
-}).catch(e=>console.warn('SW',e));
-menu();
+if(!location.protocol.startsWith('http'))return;
+const APP='2.0',KEY='chokones.minVersion';
+const older=(a,b)=>{const x=a.split('.'),y=b.split('.');for(let i=0;i<3;i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d<0}return false};
+let min=APP,box=null,msg=null;
+try{min=localStorage.getItem(KEY)||APP}catch(e){}
+const block=()=>{
+ if(box||!older(APP,min)||(typeof scr!='undefined'&&scr=='fight'))return;
+ box=document.createElement('div');box.id='obligatoria';box.setAttribute('role','alertdialog');
+ box.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#160f45;color:#fff';
+ box.innerHTML='<h1>🦝 Actualización obligatoria</h1><p>Necesitas la versión '+min.replace(/[^\d.]/g,'')+' para seguir jugando. Tu progreso no se borra.</p><button class="big">Actualizar ahora</button><p></p>';
+ for(const el of document.body.children)el.inert=true;
+ document.body.appendChild(box);msg=box.lastChild;box.querySelector('button').onclick=update2;
+ box.onclick=e=>e.stopPropagation();if(!navigator.onLine)offline()};
+const offline=()=>{msg.textContent='No hay conexión a Internet. Conéctate y pulsa Reintentar.';box.querySelector('button').textContent='Reintentar'};
+const update2=async e=>{
+ e.stopPropagation();msg.textContent='Descargando…';
+ try{const res=await fetch('index.html',{cache:'reload'});if(!res.ok)throw 0;
+  const v=(await res.clone().text()).match(/const APP='([\d.]+)'/);
+  if(!v||older(v[1],min)){msg.textContent='La versión nueva aún no está disponible. Inténtalo en unos minutos.';return}
+  if(window.caches)for(const k of await caches.keys())if(k.startsWith('chokones-app'))await (await caches.open(k)).put(new URL('index.html',location.href).href,res.clone());
+  if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{})}
+  location.reload()
+ }catch(x){offline()}};
+addEventListener('online',()=>check());addEventListener('offline',()=>{if(box)offline()});
+const check=async()=>{try{
+ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+ const j=await r.json();if(!/^\d+(\.\d+)*$/.test(j.minima))return;
+ min=j.minima;try{localStorage.setItem(KEY,min)}catch(e){}
+ if(box&&!older(APP,min))location.reload();block()}catch(e){}};
+setInterval(block,500);setInterval(check,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+block();check();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.warn('SW',e));menu()}
 })();
 </script>
 <style id="carnets-fix">
@@ -1622,7 +1772,7 @@ g.font='22px sans-serif';g.textAlign='center';g.fillText(m?'🔥':a?'🚀':z?'�
 const MG={me:['MAGISTER ESTRELLA','🌟','#ffd23f','Experiencia y habilidad completas.'],pa:['MAGISTER PAKE','💠','#7de3ff','Una hazaña extraordinaria.']};
 const case_=(body,name,sub,c='#ffd23f')=>`<div class="vit" style="--c:${c}">${body}<div class="ped"><b>${name}</b><small>${sub}</small></div></div>`,empty=m=>`<div class="vit void"><i>✨</i><p>${m}</p></div>`;
 V.trofeos=()=>{const got=(S.cups||[]).slice(),have=got.map(c=>c.n);(S.titles||[]).filter(n=>n.startsWith('TORNEO')&&!have.includes(n)).forEach(n=>got.push({n}));
-const mg=Object.keys(MG).filter(k=>S.tr?.[k]),lg=[['Magister Absoluto','🌠','Títulos Magister Estrella y Pake'],['Leyenda del combate','⚔️','Gana 100 partidas normales'],['Maestro del 2v2','🛡️','Gana 50 partidas 2v2']].map((a,i)=>[...a,S.v2?.ach?.[i]]).filter(a=>a[3]);
+const mg=Object.keys(MG).filter(k=>S.tr?.[k]),lg=[['Magister Absoluto','🌠','Títulos Magister Estrella y Pake'],['Leyenda del combate','⚔️','Gana 100 partidas normales'],['Maestro del 2v2','🛡️','Gana 50 partidas 2v2']].map((a,i)=>[...a,S.v2?.ach?.[i]]).filter(a=>a[3]).concat(window.LG4?LG4():[]);
 return bar('Sala de Trofeos')+`<div class="museo"><h2>Copas de torneos</h2><div class="sala">${got.map(c=>case_(cv(120,120,cupArt(c.n)),c.n.replace('TORNEO ','Copa '),c.f||'Fecha no registrada')).join('')||empty('Tu primera copa te espera. Gana un torneo para estrenar esta vitrina.')}</div>
 <h2>Magisters</h2><div class="sala">${mg.map(k=>{const [n,e,c,d]=MG[k];return case_(`<i class="medal">${e}</i>`,n,d,c)}).join('')||empty('Aquí brillarán los Magisters que consigas.')}</div>
 <h2>Logros</h2><div class="sala">${lg.map(([n,e,d,f])=>case_(`<i class="medal">${e}</i>`,n,d+'<br>Desbloqueado: '+f+'<br>✅ Premio de 1.000 🪙 ya entregado','#2ee6a8')).join('')||empty('Todavía no has desbloqueado logros.')}</div></div>`};

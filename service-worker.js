@@ -1,7 +1,7 @@
-/* AUTOS CHOKONES · service worker 2
+/* AUTOS CHOKONES · service worker 4
    Con Internet: siempre los archivos publicados. Sin Internet: la última copia guardada.
    No usa ni toca localStorage o IndexedDB. */
-const CACHE = 'chokones-app-v2';   // nombre fijo: no hay que cambiarlo al publicar
+const CACHE = 'chokones-app-v4';   // versión 2.0; version.json nunca se guarda en caché
 const FONTS = 'chokones-fonts';
 const url = p => new URL(p, self.registration.scope).href;   // relativo a /autos-chokones/
 const HTML = url('index.html');
@@ -24,14 +24,20 @@ async function saveFonts() {
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   await download(HTML);                              // obligatorio
+  const page = await (await (await caches.open(CACHE)).match(HTML)).text();
+  if (!/const APP='([2-9]|\d\d)\./.test(page)) throw new Error('index.html antiguo');
   await Promise.allSettled([...EXTRA.map(download), saveFonts()]);
   await self.skipWaiting();                          // no recarga partidas abiertas
 })()));
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys())
-    if (k.startsWith('chokones-') && k !== CACHE && k !== FONTS) await caches.delete(k);
+  const old = (await caches.keys()).filter(k => k.startsWith('chokones-app') && k !== CACHE);
+  for (const k of old) await caches.delete(k);
   await self.clients.claim();
+  // Solo al venir de una versión anterior: recarga una vez las pestañas abiertas.
+  // Sin await: la navegación espera a que termine la activación.
+  if (old.length) for (const c of await self.clients.matchAll({ type: 'window' }))
+    c.navigate(c.url).catch(() => {});
 })()));
 
 // Botón "Actualizar ahora" del juego (se muestra fuera de combate y guarda antes).
